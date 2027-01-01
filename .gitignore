@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Logs with invoice data
+discrepancies.jsonl
+
+# Virtual environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
