@@ -6,6 +6,7 @@ A Streamlit app that reads an Indian GST invoice (PDF or image) with a vision la
 
 ## Contents
 1. [Features](#features)
+   - [Live website vs. running locally](#live-website-vs-running-locally)
 2. [How it works](#how-it-works)
 3. [Installation](#installation)
 4. [Local AI with Ollama](#local-ai-with-ollama)
@@ -22,6 +23,24 @@ A Streamlit app that reads an Indian GST invoice (PDF or image) with a vision la
 - GSTIN, tax type and total checks with three outcomes: Pass, Fail, Couldn't Check
 - Editable fields, with checks re-run on every change
 - Correction log, CSV export and JSON export
+
+## Live website vs. running locally
+
+| Where you run it | Hosted Free Tier | Local Ollama |
+|---|---|---|
+| Live website | Works | **Does not work** |
+| Your own computer | Works, with your own API key | Works |
+
+**On the live website, choose Hosted Free Tier.** The website runs on a remote server that has no Ollama installed, and it cannot reach the Ollama on your computer. The uploaded invoice is sent to a third-party AI service, so do not upload confidential invoices.
+
+**To try Local Ollama, clone the repository and run it on your own computer:**
+
+```bash
+git clone https://github.com/hkbit03/intelligent-gst-invoice-extraction-system.git
+cd intelligent-gst-invoice-extraction-system
+```
+
+Then follow [Installation](#installation) and [Local AI with Ollama](#local-ai-with-ollama).
 
 ## How it works
 
@@ -171,4 +190,3 @@ For the check digit, each of the first 14 characters becomes a number from 0 to 
 - The log holds invoice data in plain text. Saved corrections do not retrain the model.
 - The hosted backend sends the invoice to a third party.
 - No automated tests yet.
-
